@@ -1,0 +1,10 @@
+case,cycle,operation,id
+boundary,2,accept,J
+boundary,2,accept,H
+boundary,4,try-issue,I4
+boundary,6,try-issue,S6
+boundary,9,observe,S6
+boundary,11,board-confirm,W11
+boundary,12,attempt-restoration,R
+boundary,18,retry-restoration,R
+boundary,19,repeat,R

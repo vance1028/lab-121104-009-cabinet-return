@@ -1,0 +1,6 @@
+case,phase,start,end,contact
+routine,stage-1,1,3,old
+routine,stage-2,4,7,new
+boundary,old-tail,1,5,old
+boundary,next-slot,3,6,aux
+boundary,new-return,6,8,new

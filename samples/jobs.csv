@@ -1,0 +1,8 @@
+orientation,id,compatible_slots,arrival,deadline
+short,J,7+9,2,17
+short,H,8+9,2,17
+long,J,8+9,2,17
+long,H,7+9,2,17
+any,I4,7&8,4,8
+any,S6,independent,6,10
+long,R,12&13,12,19

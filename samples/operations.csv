@@ -1,0 +1,7 @@
+case,cycle,kind,ticket,port,epoch
+boundary,1,reserve,R9,main,4
+boundary,2,swap,W2,main,5
+boundary,3,request,I3,aux,5
+boundary,4,issue-attempt,T4,back,5
+boundary,6,return,E6,main,5
+boundary,8,short-retry,T4,back,5
