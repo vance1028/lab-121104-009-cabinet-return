@@ -1,0 +1,6 @@
+receipt,still_possible_edge,starts_at,active_ticks,tail_ticks,must_use_slots
+P19,phase-0,29,2,1,9
+P19,phase-1,30,2,2,9&10
+S6,any,33,2,1,10
+H,any,25,2,1,8
+J,any,21,2,1,7

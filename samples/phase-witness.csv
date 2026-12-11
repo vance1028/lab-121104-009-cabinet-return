@@ -1,0 +1,5 @@
+case,arrives,board_generation,physical_tick,minimum_phase,maximum_phase,source
+boundary,18,2,19,0,1,two-edge-window
+boundary,20,2,20,1,1,contact-reference
+early,18,2,19,0,1,two-edge-window
+early,20,2,20,0,0,contact-reference

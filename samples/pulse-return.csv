@@ -1,0 +1,5 @@
+resolved_board,frame_generation,slot,terminal0,terminal1,physical_valid_from
+short-board,power-2,7,A-lug,A-lug,21
+short-board,power-2,8,B-tail,B-tail,25
+short-board,power-2,pre-roll-pair,first-foot,second-foot,11
+long-board,power-2,pre-roll-pair,second-foot,first-foot,11
