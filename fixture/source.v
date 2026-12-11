@@ -1,21 +1,25 @@
 `timescale 1ns/1ps
-module bench_source(
-    input wire clk, input wire reset, input wire [6:0] drive,
-    input wire [23:0] data,
-    output wire [7:0] flags, output wire [15:0] reading
-);
-
-    reg [3:0] pulse_left;
-    reg ret_level;
-    reg [7:0] stamp;
-    assign flags={3'b0,drive[3:1],pulse_left!=0,ret_level};
-    assign reading={stamp,4'b0,pulse_left};
+module bench_source(input wire clk,reset,input wire [6:0] drive,input wire [23:0] data,
+    output wire [7:0] flags,output wire [15:0] reading);
+    reg [3:0] old_left,new_left;
+    reg [2:0] old_tail,new_tail;
+    reg [3:0] old_stamp,new_stamp;
+    wire old_drive=old_left!=0 || old_tail!=0;
+    wire new_drive=new_left!=0 || new_tail!=0;
+    wire old_signal=old_left!=0;
+    wire new_signal=new_left!=0 && !new_left[0];
+    assign flags={old_drive,new_drive,old_signal,new_signal,old_drive && new_drive,drive[5:3]};
+    assign reading={old_stamp,new_stamp,old_left,new_left};
     always @(posedge clk) begin
-        if(reset) begin pulse_left<=0; stamp<=0; ret_level<=0; end
-        else if(drive[0]) begin
-            pulse_left<=data[3:0]; ret_level<=data[4]; stamp<=data[15:8];
-        end else if(pulse_left>1) pulse_left<=pulse_left-1'b1;
-        else begin pulse_left<=0; ret_level<=0; end
+        if(reset) begin old_left<=0; new_left<=0; old_tail<=0; new_tail<=0; old_stamp<=0; new_stamp<=0; end
+        else begin
+            if(drive[0]) begin old_left<=data[3:0]; old_tail<=data[10:8]; old_stamp<=data[19:16]; end
+            else if(old_left!=0) old_left<=old_left-1'b1;
+            else if(old_tail!=0) old_tail<=old_tail-1'b1;
+            if(drive[1]) begin new_left<=data[7:4]; new_tail<=data[13:11]; new_stamp<=data[23:20]; end
+            else if(new_left!=0) new_left<=new_left-1'b1;
+            else if(new_tail!=0) new_tail<=new_tail-1'b1;
+            if(drive[2]) begin new_left<=0; new_tail<=0; end
+        end
     end
-
 endmodule
