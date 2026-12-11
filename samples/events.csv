@@ -11,6 +11,7 @@ boundary,18,retry-restoration,R
 boundary,19,try-issue,P19
 boundary,20,phase-confirm,W20
 boundary,20,try-issue,P19
+boundary,35,retry-issued,P19
 boundary,19,repeat,R
 boundary,21,attempt-close,J
 boundary,25,attempt-close,H
@@ -21,3 +22,4 @@ early,19,try-issue,P19
 early,20,phase-confirm,W20
 early,20,try-issue,P19
 early,19,repeat,R
+early,34,retry-issued,P19
