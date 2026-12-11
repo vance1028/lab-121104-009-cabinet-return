@@ -1,0 +1,5 @@
+slot,first,last,prediction_ready,physical_source
+7,21,24,11,old
+8,25,28,11,new
+9,29,32,11,old-or-new
+10,33,36,11,old-or-new

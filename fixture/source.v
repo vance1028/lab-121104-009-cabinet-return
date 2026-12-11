@@ -4,15 +4,21 @@ module bench_source(input wire clk,reset,input wire [6:0] drive,input wire [23:0
     reg [3:0] old_left,new_left;
     reg [2:0] old_tail,new_tail;
     reg [3:0] old_stamp,new_stamp;
+    reg [1:0] aux_left;
+    reg aux_done;
     wire old_drive=old_left!=0 || old_tail!=0;
     wire new_drive=new_left!=0 || new_tail!=0;
     wire old_signal=old_left!=0;
     wire new_signal=new_left!=0 && !new_left[0];
-    assign flags={old_drive,new_drive,old_signal,new_signal,old_drive && new_drive,drive[5:3]};
+    assign flags={old_drive,new_drive,old_signal,new_signal,old_drive && new_drive,aux_left!=0,aux_done,drive[3]};
     assign reading={old_stamp,new_stamp,old_left,new_left};
     always @(posedge clk) begin
-        if(reset) begin old_left<=0; new_left<=0; old_tail<=0; new_tail<=0; old_stamp<=0; new_stamp<=0; end
+        if(reset) begin old_left<=0; new_left<=0; old_tail<=0; new_tail<=0; old_stamp<=0; new_stamp<=0; aux_left<=0; aux_done<=0; end
         else begin
+            aux_done<=0;
+            if(drive[4]) aux_left<=2;
+            else if(aux_left>1) aux_left<=aux_left-1'b1;
+            else if(aux_left==1 && drive[5]) begin aux_left<=0; aux_done<=1; end
             if(drive[0]) begin old_left<=data[3:0]; old_tail<=data[10:8]; old_stamp<=data[19:16]; end
             else if(old_left!=0) old_left<=old_left-1'b1;
             else if(old_tail!=0) old_tail<=old_tail-1'b1;
